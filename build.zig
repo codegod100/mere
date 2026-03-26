@@ -19,6 +19,7 @@ const VendorSource = struct {
     version: []const u8,
     url: []const u8,
     sha256: []const u8,
+    env_var: []const u8,
     archive_basename: []const u8,
     source_dirname: []const u8,
     archive_kind: ArchiveKind,
@@ -195,6 +196,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://github.com/zlib-ng/zlib-ng/archive/refs/tags/{s}.tar.gz", .{version}),
                 .sha256 = "5b3b022489f3ced82384f06db1e13ba148cbce38c7941e424d6cb414416acd18",
+                .env_var = "MERE_VENDOR_ZLIB",
                 .archive_basename = std.fmt.comptimePrint("zlib-ng-{s}.tar.gz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("zlib-ng-{s}", .{version}),
                 .archive_kind = .tar_gz,
@@ -210,6 +212,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-{0s}/mbedtls-{0s}.tar.bz2", .{version}),
                 .sha256 = "4a11f1777bb95bf4ad96721cac945a26e04bf19f57d905f241fe77ebeddf46d8",
+                .env_var = "MERE_VENDOR_MBEDTLS",
                 .archive_basename = std.fmt.comptimePrint("mbedtls-{s}.tar.bz2", .{version}),
                 .source_dirname = std.fmt.comptimePrint("mbedtls-{s}", .{version}),
                 .archive_kind = .tar_bz2,
@@ -225,6 +228,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://download.libsodium.org/libsodium/releases/libsodium-{s}.tar.gz", .{version}),
                 .sha256 = "9e4285c7a419e82dedb0be63a72eea357d6943bc3e28e6735bf600dd4883feaf",
+                .env_var = "MERE_VENDOR_LIBSODIUM",
                 .archive_basename = std.fmt.comptimePrint("libsodium-{s}.tar.gz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("libsodium-{s}", .{version}),
                 .archive_kind = .tar_gz,
@@ -240,6 +244,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://github.com/facebook/zstd/releases/download/v{0s}/zstd-{0s}.tar.gz", .{version}),
                 .sha256 = "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+                .env_var = "MERE_VENDOR_ZSTD",
                 .archive_basename = std.fmt.comptimePrint("zstd-{s}.tar.gz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("zstd-{s}", .{version}),
                 .archive_kind = .tar_gz,
@@ -255,6 +260,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://github.com/tukaani-project/xz/releases/download/v{0s}/xz-{0s}.tar.xz", .{version}),
                 .sha256 = "890966ec3f5d5cc151077879e157c0593500a522f413ac50ba26d22a9a145214",
+                .env_var = "MERE_VENDOR_LZMA",
                 .archive_basename = std.fmt.comptimePrint("xz-{s}.tar.xz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("xz-{s}", .{version}),
                 .archive_kind = .tar_xz,
@@ -270,6 +276,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://sourceware.org/pub/bzip2/bzip2-{s}.tar.gz", .{version}),
                 .sha256 = "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+                .env_var = "MERE_VENDOR_BZIP2",
                 .archive_basename = std.fmt.comptimePrint("bzip2-{s}.tar.gz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("bzip2-{s}", .{version}),
                 .archive_kind = .tar_gz,
@@ -285,6 +292,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://github.com/libarchive/libarchive/releases/download/v{0s}/libarchive-{0s}.tar.xz", .{version}),
                 .sha256 = "db0dee91561cbd957689036a3a71281efefd131d35d1d98ebbc32720e4da58e2",
+                .env_var = "MERE_VENDOR_LIBARCHIVE",
                 .archive_basename = std.fmt.comptimePrint("libarchive-{s}.tar.xz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("libarchive-{s}", .{version}),
                 .archive_kind = .tar_xz,
@@ -300,6 +308,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://curl.se/download/curl-{s}.tar.xz", .{version}),
                 .sha256 = "4eb41489790d19e190d7ac7e18e82857cdd68af8f4e66b292ced562d333f11df",
+                .env_var = "MERE_VENDOR_CURL",
                 .archive_basename = std.fmt.comptimePrint("curl-{s}.tar.xz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("curl-{s}", .{version}),
                 .archive_kind = .tar_xz,
@@ -317,6 +326,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://www.sqlite.org/{0s}/sqlite-autoconf-{1s}.tar.gz", .{ year, release_id }),
                 .sha256 = "81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a",
+                .env_var = "MERE_VENDOR_SQLITE",
                 .archive_basename = std.fmt.comptimePrint("sqlite-autoconf-{s}.tar.gz", .{release_id}),
                 .source_dirname = std.fmt.comptimePrint("sqlite-autoconf-{s}", .{release_id}),
                 .archive_kind = .tar_gz,
@@ -332,6 +342,7 @@ const vendor_sources = [_]VendorSourceEntry{
                 .version = version,
                 .url = std.fmt.comptimePrint("https://github.com/tjol/ckdl/archive/refs/tags/{s}.tar.gz", .{version}),
                 .sha256 = "0bf3a7d81d661eafccfbf82c68278d38c939b0b7329ad4599f95bbf2f4ca6dc8",
+                .env_var = "MERE_VENDOR_CKDL",
                 .archive_basename = std.fmt.comptimePrint("ckdl-{s}.tar.gz", .{version}),
                 .source_dirname = std.fmt.comptimePrint("ckdl-{s}", .{version}),
                 .archive_kind = .tar_gz,
@@ -629,18 +640,29 @@ fn downloadVendorSource(b: *std.Build, source: VendorSource) std.Build.LazyPath 
     const download = b.addSystemCommand(&.{
         "sh",
         "-ceu",
-        \\url="$1"
-        \\expected="$2"
-        \\out="$3"
+        \\env_var_name="$1"
+        \\url="$2"
+        \\expected="$3"
+        \\out="$4"
         \\log="$out.log"
         \\
         \\: > "$log"
-        \\curl -fsSL --retry 3 -o "$out" "$url" 2>>"$log" || {
-        \\  status="$?"
-        \\  echo "vendor fetch failed, see $log" >&2
-        \\  tail -n 50 "$log" >&2 || true
-        \\  exit "$status"
-        \\}
+        \\eval "override=\${$env_var_name-}"
+        \\if [ -n "${override:-}" ]; then
+        \\  cp "$override" "$out" 2>>"$log" || {
+        \\    status="$?"
+        \\    echo "vendor fetch failed, see $log" >&2
+        \\    tail -n 50 "$log" >&2 || true
+        \\    exit "$status"
+        \\  }
+        \\else
+        \\  curl -fsSL --retry 3 -o "$out" "$url" 2>>"$log" || {
+        \\    status="$?"
+        \\    echo "vendor fetch failed, see $log" >&2
+        \\    tail -n 50 "$log" >&2 || true
+        \\    exit "$status"
+        \\  }
+        \\fi
         \\
         \\checksum_line="$(sha256sum "$out" 2>>"$log")" || {
         \\  status="$?"
@@ -664,6 +686,7 @@ fn downloadVendorSource(b: *std.Build, source: VendorSource) std.Build.LazyPath 
         ,
         "vendor-fetch",
     });
+    download.addArg(source.env_var);
     download.addArg(source.url);
     download.addArg(source.sha256);
     return download.addOutputFileArg(source.archive_basename);
